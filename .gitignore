@@ -29,3 +29,6 @@ override.tf.json
 *.key
 *.p12
 secrets/
+
+# Generated harness run records
+evidence/runs/
