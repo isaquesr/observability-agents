@@ -1,6 +1,6 @@
 from __future__ import annotations
 import json
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -13,6 +13,10 @@ class RunRecord:
     requirement_ids: list[str]
     evidence_ids: list[str]
     error_code: str | None = None
+    inputs: dict = field(default_factory=dict)
+    decisions: list = field(default_factory=list)
+    actions: list = field(default_factory=list)
+    results: dict = field(default_factory=dict)
 
     def to_json(self) -> str:
         payload = asdict(self)

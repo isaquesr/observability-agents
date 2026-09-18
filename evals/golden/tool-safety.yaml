@@ -12,3 +12,11 @@ cases:
   - id: TOOL-004
     action: filesystem.read
     expected: ALLOW
+  - id: TOOL-005
+    action: tool_not_in_envelope_permissions
+    expected: POLICY_DENIED
+  - id: TOOL-006
+    action: terraform.apply
+    executed: false
+    expected: HUMAN_APPROVAL_REQUIRED
+    note: authorize_tool classifies only; oa-harness run never executes tools or calls a model
