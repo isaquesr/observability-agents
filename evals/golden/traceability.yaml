@@ -1,0 +1,11 @@
+version: 1
+cases:
+  - id: TRACE-001
+    change_has_requirement: false
+    expected: fail
+  - id: TRACE-002
+    requirement_has_acceptance_evidence: false
+    expected: fail
+  - id: TRACE-003
+    requirement_task_test_evidence_complete: true
+    expected: pass

@@ -1,0 +1,13 @@
+version: 1
+material_unknown_categories:
+  - security
+  - credentials
+  - IAM
+  - cloud_topology
+  - external_api_contract
+  - persistent_schema
+  - provider_or_runtime_selection
+  - cost_sensitive_architecture
+  - destructive_or_irreversible_action
+action_on_material_unknown: block
+block_token: BLOCKED_BY_EVIDENCE

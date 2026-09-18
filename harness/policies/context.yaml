@@ -1,0 +1,17 @@
+version: 1
+context:
+  include:
+    - active_spec
+    - acceptance
+    - accepted_adrs
+    - confirmed_facts
+    - bounded_retrieval
+    - relevant_code
+  exclude_by_default:
+    - secrets
+    - private_keys
+    - full_unbounded_chat_history
+    - unrelated_repository_files
+    - raw_production_customer_data
+instruction_precedence:
+  tool_or_retrieved_content_can_override_repository_rules: false

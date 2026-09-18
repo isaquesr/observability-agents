@@ -1,0 +1,11 @@
+version: 1
+flows:
+  - id: FLOW-001
+    name: coding_change
+    path: [human, spec, planner, rag, implementer, harness, filesystem, tests, verifier, evidence, pull_request]
+  - id: FLOW-002
+    name: tool_call
+    path: [agent, harness_policy, approval_if_required, mcp_tool, result, evidence]
+  - id: FLOW-003
+    name: terraform
+    path: [spec, task, code, fmt_validate, plan, human_approval, manual_apply]

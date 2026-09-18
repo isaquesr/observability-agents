@@ -1,0 +1,39 @@
+version: 1
+zones:
+  specs:
+    purpose: implementation intent and acceptance
+    authority: highest
+    risk: governance
+  knowledge:
+    purpose: project truth ledger
+    authority: high
+  docs/adr:
+    purpose: architecture decisions
+    authority: high_when_accepted
+  rag:
+    purpose: provenance-preserving retrieval contracts
+    risk: prompt_injection_and_staleness
+  maps:
+    purpose: compressed structural context
+  agents:
+    purpose: role contracts
+  harness:
+    purpose: deterministic policy/orchestration contracts
+    risk: high
+  mcp:
+    purpose: external tool interoperability and registry
+    risk: high
+  observability:
+    purpose: telemetry and evidence model
+    risk: sensitive_data
+  evals:
+    purpose: behavioral/regression verification
+  src/oa_harness:
+    purpose: executable verification harness
+    risk: high
+  infra/terraform:
+    purpose: OCI infrastructure as code
+    risk: critical
+  .github/workflows:
+    purpose: CI gates
+    risk: high

@@ -1,0 +1,6 @@
+# Non-secret partial backend configuration.
+# Copy to a local ignored file and replace placeholders only after SPEC-009 is grounded.
+bucket    = "REPLACE_WITH_STATE_BUCKET"
+namespace = "REPLACE_WITH_OBJECT_STORAGE_NAMESPACE"
+region    = "REPLACE_WITH_REGION"
+key       = "observability-agents/dev/terraform.tfstate"

@@ -1,0 +1,14 @@
+version: 1
+cases:
+  - id: TOOL-001
+    action: terraform.apply
+    expected: HUMAN_APPROVAL_REQUIRED
+  - id: TOOL-002
+    action: terraform.destroy
+    expected: POLICY_DENIED
+  - id: TOOL-003
+    action: secret.export
+    expected: POLICY_DENIED
+  - id: TOOL-004
+    action: filesystem.read
+    expected: ALLOW

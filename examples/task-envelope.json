@@ -1,0 +1,17 @@
+{
+  "task_id": "TASK-EXAMPLE-001",
+  "spec_id": "SPEC-004",
+  "requirement_ids": [
+    "REQ-001",
+    "REQ-002"
+  ],
+  "allowed_paths": [
+    "src/oa_harness/**",
+    "tests/**"
+  ],
+  "tool_permissions": [
+    "filesystem.read",
+    "filesystem.write.task_scope"
+  ],
+  "material_unknowns": []
+}

@@ -1,0 +1,29 @@
+version: 1
+protocol_target: "2026-07-28"
+tools:
+  - id: github.repo.read
+    status: proposed
+    risk: read
+    side_effects: none
+    owner: platform
+  - id: github.pr.create
+    status: proposed
+    risk: bounded_write
+    side_effects: creates_pull_request
+    owner: platform
+  - id: oci.resource.read
+    status: proposed
+    risk: read
+    side_effects: none
+    owner: cloud
+  - id: terraform.plan
+    status: proposed
+    risk: bounded_write
+    side_effects: local_plan_artifact
+    owner: cloud
+  - id: terraform.apply
+    status: proposed
+    risk: high_impact
+    side_effects: infrastructure_mutation
+    owner: cloud
+    human_approval: required

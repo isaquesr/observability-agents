@@ -1,0 +1,25 @@
+name: terraform-static
+
+on:
+  pull_request:
+    paths:
+      - "infra/terraform/**"
+      - ".github/workflows/terraform-static.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  static:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.12.2"
+      - name: Format
+        run: terraform fmt -check -recursive infra/terraform
+      - name: Safety gate
+        run: python3 scripts/check_infra_safety.py
+      # Intentionally no terraform apply/destroy.
+      # Environment-specific plan workflows should be added only after SPEC-009 decisions are grounded.

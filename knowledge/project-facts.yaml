@@ -1,0 +1,47 @@
+version: 1
+project: observability-agents
+facts:
+  - id: FACT-001
+    statement: "The project domain is Observability Agents / AgentOps."
+    status: confirmed
+    provenance: "shared project conversation"
+  - id: FACT-002
+    statement: "LLMs, MCP and agent harnesses are part of the architecture space being explored."
+    status: confirmed
+    provenance: "shared project conversation"
+  - id: FACT-003
+    statement: "OCI is being used for infrastructure work."
+    status: confirmed
+    provenance: "shared project conversation"
+  - id: FACT-004
+    statement: "Terraform is used for infrastructure provisioning/state work."
+    status: confirmed
+    provenance: "shared project conversation"
+  - id: FACT-005
+    statement: "Development can use ChatGPT, GitHub Copilot and other coding agents."
+    status: confirmed
+    provenance: "current project request"
+  - id: FACT-006
+    statement: "The desired workflow is spec-driven and explicitly designed to reduce hallucinations."
+    status: confirmed
+    provenance: "current project request"
+  - id: FACT-007
+    statement: "The production LLM provider/model is selected."
+    status: unknown
+    provenance: null
+  - id: FACT-008
+    statement: "The production vector database is selected."
+    status: unknown
+    provenance: null
+  - id: FACT-009
+    statement: "The production agent runtime/orchestration framework is selected."
+    status: unknown
+    provenance: null
+  - id: FACT-010
+    statement: "The final observability storage/backend is selected."
+    status: unknown
+    provenance: null
+  - id: FACT-011
+    statement: "The exact production OCI compartment/network/compute topology is selected."
+    status: unknown
+    provenance: null

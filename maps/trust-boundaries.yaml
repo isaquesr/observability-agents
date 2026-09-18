@@ -1,0 +1,17 @@
+version: 1
+boundaries:
+  - from: external_source
+    to: rag
+    trust: untrusted_content
+  - from: rag
+    to: model
+    trust: data_not_instructions
+  - from: model
+    to: tool
+    trust: proposed_action_only
+  - from: harness
+    to: high_impact_tool
+    trust: human_approval_required
+  - from: telemetry
+    to: backend
+    trust: sanitized_by_default

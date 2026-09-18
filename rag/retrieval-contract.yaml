@@ -1,0 +1,18 @@
+version: 1
+request:
+  required: [task_id, requirement_ids, query]
+  optional: [path_scope, tags, max_chunks]
+response:
+  each_chunk_must_include:
+    - chunk_id
+    - source_id
+    - locator
+    - revision
+    - content_sha256
+    - authority
+    - status
+policy:
+  reject_status: [superseded, quarantined]
+  prefer_higher_authority: true
+  preserve_citations: true
+  promote_truth_from_retrieval: false

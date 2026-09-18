@@ -1,0 +1,23 @@
+version: 1
+workflow: spec_driven_feature
+stages:
+  - id: ground
+    role: planner
+    requires: [active_spec, requirement_ids, confirmed_facts]
+    missing_material_evidence: block
+  - id: plan
+    role: planner
+    produces: [file_scope, test_strategy, risk_summary]
+  - id: implement
+    role: implementer
+    requires: [bounded_task, approved_plan]
+    writes: task_scope_only
+  - id: test
+    role: tester
+    produces: [test_evidence]
+  - id: verify
+    role: verifier
+    requires: [diff, test_evidence]
+    checks: [traceability, acceptance, assumption_leakage]
+  - id: human_gate
+    when: high_impact_action

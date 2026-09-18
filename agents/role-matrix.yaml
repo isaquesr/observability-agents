@@ -1,0 +1,30 @@
+version: 1
+roles:
+  planner:
+    writes_code: false
+    may_propose_architecture: true
+    may_verify_own_work: false
+  architect:
+    writes_code: false
+    may_propose_architecture: true
+    may_accept_adr: false
+  researcher:
+    writes_code: false
+    may_promote_project_fact: false
+  implementer:
+    writes_code: true
+    may_change_spec: false
+    may_verify_own_work: false
+  tester:
+    writes_tests: true
+    may_change_requirement: false
+  reviewer:
+    writes_code: false
+  verifier:
+    writes_code: false
+    trusts_implementer_claims: false
+  rag-curator:
+    may_ingest_sources: true
+    may_promote_project_fact: false
+  security:
+    may_approve_exception: false

@@ -1,0 +1,14 @@
+version: 1
+reject_if:
+  - private_key_material_detected
+  - secret_token_pattern_detected
+  - provenance_missing
+  - source_revision_missing
+quarantine_if:
+  - authority_unknown
+  - conflicting_high_authority_source
+  - source_marked_stale
+normalize:
+  preserve_locator: true
+  preserve_code_fences: true
+  preserve_tables: true

@@ -1,0 +1,17 @@
+version: 1
+evidence:
+  required_fields:
+    - evidence_id
+    - timestamp
+    - run_id
+    - kind
+    - status
+    - requirement_ids
+    - artifact_reference
+  kinds:
+    - test
+    - eval
+    - tool
+    - approval
+    - review
+    - trace

@@ -1,0 +1,16 @@
+version: 1
+rules:
+  - paths: ["specs/**"]
+    require: ["acceptance review", "task impact"]
+  - paths: ["docs/adr/**", "maps/**"]
+    require: ["architecture review"]
+  - paths: ["rag/**", "knowledge/**"]
+    require: ["provenance review", "prompt injection review"]
+  - paths: ["mcp/**", "harness/**", "src/oa_harness/**"]
+    require: ["tool policy review", "security review", "eval update"]
+  - paths: ["observability/**"]
+    require: ["sensitive data review", "cardinality review"]
+  - paths: ["infra/terraform/**"]
+    require: ["terraform plan", "IAM review", "state safety review", "human apply gate"]
+  - paths: [".github/workflows/**"]
+    require: ["permissions review", "no hidden deploy/apply"]

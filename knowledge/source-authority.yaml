@@ -1,0 +1,13 @@
+version: 1
+authority_order:
+  - active_spec
+  - acceptance_criteria
+  - accepted_adr
+  - confirmed_project_fact
+  - approved_plan
+  - bounded_task
+  - repository_code_and_tests
+  - official_external_documentation
+  - exploratory_note
+conflict_rule: "higher_authority_wins"
+unknown_rule: "unknown_is_never_promoted_by_model_inference"

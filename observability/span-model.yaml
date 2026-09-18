@@ -1,0 +1,23 @@
+version: 1
+spans:
+  - workflow.invoke
+  - agent.invoke
+  - rag.retrieval
+  - llm.invoke
+  - tool.execute
+  - policy.evaluate
+  - approval.wait
+  - test.execute
+  - eval.execute
+  - verifier.evaluate
+common_attributes:
+  - oa.workflow.id
+  - oa.run.id
+  - oa.agent.id
+  - oa.task.id
+  - oa.spec.id
+  - oa.requirement.ids
+sensitive_content:
+  raw_prompt: off_by_default
+  raw_output: off_by_default
+  retrieved_document_text: off_by_default

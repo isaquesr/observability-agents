@@ -1,0 +1,26 @@
+version: 1
+risk_classes:
+  read:
+    approval: none
+  bounded_write:
+    approval: policy_dependent
+  high_impact:
+    approval: human_required
+  prohibited:
+    approval: never
+defaults:
+  unclassified_mutation: high_impact
+actions:
+  filesystem_read: read
+  task_scoped_file_write: bounded_write
+  github_comment: bounded_write
+  github_pr_create: bounded_write
+  terraform_fmt: read
+  terraform_validate: read
+  terraform_plan: bounded_write
+  terraform_apply: high_impact
+  terraform_destroy: prohibited
+  iam_write: high_impact
+  production_deploy: high_impact
+  secret_export: prohibited
+  state_force_mutation: prohibited
