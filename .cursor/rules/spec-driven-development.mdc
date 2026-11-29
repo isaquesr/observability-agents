@@ -1,0 +1,57 @@
+---
+description: "Mandatory spec-driven workflow for Observability Agents development"
+alwaysApply: true
+---
+
+# Observability Agents Development Rule
+
+Always follow the repository root AGENTS.md.
+
+Before modifying code:
+
+1. Identify the active SPEC.
+2. Identify REQ IDs.
+3. Identify ACC IDs.
+4. Identify the bounded TASK.
+5. Read relevant accepted ADRs.
+6. Read confirmed project facts.
+7. Declare intended files.
+8. Identify material unknowns.
+
+If a material unknown affects implementation, return:
+
+BLOCKED_BY_EVIDENCE: <reason>
+
+Do not silently choose:
+- LLM providers
+- vector databases
+- agent frameworks
+- OCI topology
+- IAM policies
+- persistent schemas
+- MCP servers
+- observability backends
+
+Do not run:
+- terraform apply
+- terraform destroy
+- production deployment
+- IAM mutations
+
+without explicit human approval.
+
+After changes always run:
+
+python3 scripts/verify_repo.py
+
+and:
+
+python3 -m unittest discover -s tests -p 'test_*.py' -v
+
+Report:
+
+- changed files
+- REQ → code mapping
+- REQ → test mapping
+- verification output
+- unresolved risks
