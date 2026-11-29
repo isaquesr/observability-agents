@@ -161,6 +161,17 @@ class RunnerTests(unittest.TestCase):
         self.assertIsNone(record.error_code)
         self.assertEqual(record.actions, [{"tool_id": "filesystem.read", "executed": False}])
 
+    def test_consumed_record_is_the_verified_snapshot(self):
+        record = run_task(EXAMPLE_ENVELOPE, output_dir=self.output_dir)
+        path = Path(record.results["output_path"])
+        on_disk = path.read_text(encoding="utf-8")
+        payload = json.loads(on_disk)
+        attested = verify_run_record_file(path)
+        self.assertEqual(attested.status, "pass")
+        self.assertEqual(payload["results"]["verifier_status"], attested.status)
+        self.assertEqual(payload["timestamp"], record.timestamp)
+        self.assertEqual(json.loads(record.to_json())["timestamp"], payload["timestamp"])
+
     def test_verifier_reads_disk_not_memory(self):
         record = run_task(EXAMPLE_ENVELOPE, output_dir=self.output_dir)
         path = Path(record.results["output_path"])

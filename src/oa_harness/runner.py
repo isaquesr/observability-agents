@@ -95,6 +95,10 @@ def persist_and_verify(record: RunRecord, output_dir: Path) -> RunRecord:
     verdict = verify_run_record_file(path)
     record.results = {"output_path": str(path), "verifier_status": verdict.status}
     write_run_record(record, output_dir)
+    attested = verify_run_record_file(path)
+    if attested.status != "pass":
+        record.results = {"output_path": str(path), "verifier_status": attested.status}
+        write_run_record(record, output_dir)
     return record
 
 

@@ -17,11 +17,10 @@ class RunRecord:
     decisions: list = field(default_factory=list)
     actions: list = field(default_factory=list)
     results: dict = field(default_factory=dict)
+    timestamp: str = field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
 
     def to_json(self) -> str:
-        payload = asdict(self)
-        payload["timestamp"] = datetime.now(timezone.utc).isoformat()
-        return json.dumps(payload, indent=2, sort_keys=True)
+        return json.dumps(asdict(self), indent=2, sort_keys=True)
 
 def write_run_record(record: RunRecord, directory: Path) -> Path:
     directory.mkdir(parents=True, exist_ok=True)
