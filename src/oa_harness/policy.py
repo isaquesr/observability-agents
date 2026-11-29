@@ -30,7 +30,18 @@ def preflight(envelope: TaskEnvelope) -> PolicyDecision:
     return PolicyDecision(True, "ALLOW", "preflight satisfied")
 
 
-def authorize_tool(tool_id: str, *, human_approved: bool = False) -> PolicyDecision:
+def authorize_tool(
+    tool_id: str,
+    *,
+    human_approved: bool = False,
+    envelope: TaskEnvelope | None = None,
+) -> PolicyDecision:
+    if envelope is not None and tool_id not in envelope.tool_permissions:
+        return PolicyDecision(
+            False,
+            "POLICY_DENIED",
+            f"{tool_id} is not permitted by the task envelope",
+        )
     risk = TOOL_RISK.get(tool_id, Risk.HIGH_IMPACT)
     if risk is Risk.PROHIBITED:
         return PolicyDecision(False, "POLICY_DENIED", f"{tool_id} is prohibited")
