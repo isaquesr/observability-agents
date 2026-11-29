@@ -74,6 +74,20 @@ class RunnerTests(unittest.TestCase):
         self.assertEqual(record.error_code, "HUMAN_APPROVAL_REQUIRED")
         self.assertEqual(record.actions, [{"tool_id": "terraform.apply", "executed": False}])
 
+    def test_cli_classifies_envelope_tool_permissions(self):
+        apply_path = self._write_envelope(tool_permissions=["terraform.apply"])
+        apply_record = run_task(apply_path, output_dir=self.output_dir)
+        self.assertEqual(apply_record.error_code, "HUMAN_APPROVAL_REQUIRED")
+        self.assertEqual(apply_record.actions, [{"tool_id": "terraform.apply", "executed": False}])
+
+        destroy_path = self._write_envelope(
+            task_id="TASK-TEST-DESTROY",
+            tool_permissions=["terraform.destroy"],
+        )
+        destroy_record = run_task(destroy_path, output_dir=self.output_dir)
+        self.assertEqual(destroy_record.error_code, "POLICY_DENIED")
+        self.assertEqual(destroy_record.actions, [{"tool_id": "terraform.destroy", "executed": False}])
+
     def test_apply_with_approval_still_not_executed(self):
         path = self._write_envelope(tool_permissions=["terraform.apply"])
         record = run_task(
@@ -173,6 +187,24 @@ class RunnerTests(unittest.TestCase):
         self.assertEqual(payload["status"], "pass")
         self.assertIsNone(payload["error_code"])
         self.assertTrue(all(action["executed"] is False for action in payload["actions"]))
+        self.assertEqual(
+            [action["tool_id"] for action in payload["actions"]],
+            ["filesystem.read", "filesystem.write.task_scope"],
+        )
+
+    def test_cli_run_apply_envelope_requires_approval(self):
+        path = self._write_envelope(tool_permissions=["terraform.apply"])
+        stdout = io.StringIO()
+        with (
+            patch("oa_harness.runner.DEFAULT_OUTPUT_DIR", self.output_dir),
+            patch.object(sys, "argv", ["oa-harness", "run", str(path)]),
+            patch.object(sys, "stdout", stdout),
+        ):
+            with self.assertRaises(SystemExit) as ctx:
+                main()
+        self.assertNotEqual(ctx.exception.code, 0)
+        payload = json.loads(stdout.getvalue())
+        self.assertEqual(payload["error_code"], "HUMAN_APPROVAL_REQUIRED")
 
 
 if __name__ == "__main__":

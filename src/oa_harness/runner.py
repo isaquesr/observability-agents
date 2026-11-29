@@ -16,22 +16,23 @@ DEFAULT_OUTPUT_DIR = ROOT / "evidence" / "runs"
 def run_task(
     envelope_path: Path,
     *,
-    proposed_tools: Sequence[str] = (),
+    proposed_tools: Sequence[str] | None = None,
     human_approved: bool = False,
     output_dir: Path | None = None,
 ) -> RunRecord:
     """Load an envelope, fail closed on policy/grounding, and write a RunRecord.
 
-    Classifies proposed tools without executing them and without calling a model.
+    Classifies tools without executing them and without calling a model.
+    When proposed_tools is omitted, the envelope tool_permissions are classified.
     """
     output_dir = output_dir or DEFAULT_OUTPUT_DIR
     run_id = uuid.uuid4().hex
-    actions = [{"tool_id": tool_id, "executed": False} for tool_id in proposed_tools]
 
     try:
         envelope = load_task_envelope(Path(envelope_path))
     except EnvelopeValidationError as exc:
         partial = envelope_from_payload(exc.payload)
+        actions = [{"tool_id": tool_id, "executed": False} for tool_id in (proposed_tools or ())]
         record = _make_record(
             run_id=run_id,
             envelope=partial,
@@ -42,13 +43,15 @@ def run_task(
         )
         return persist_and_verify(record, output_dir)
 
+    tools = tuple(proposed_tools) if proposed_tools is not None else envelope.tool_permissions
+    actions = [{"tool_id": tool_id, "executed": False} for tool_id in tools]
     decisions: list[dict] = []
     pre = preflight(envelope)
     decisions.append(_decision_payload(pre))
     error_code = None if pre.allowed else pre.code
 
     if pre.allowed:
-        for tool_id in proposed_tools:
+        for tool_id in tools:
             decision = authorize_tool(
                 tool_id,
                 human_approved=human_approved,
